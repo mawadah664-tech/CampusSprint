@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campus Sprint — لعبة أسبوع الطالب | بتوقيع مودة الرحبية</title>
+<meta name="description" content="لعبة توازن أسبوع الطالب: اختَر نشاطًا واحدًا كل يوم ولمدة خمسة أيام لتوازن بين الدراسة، الراحة النفسية، العلاقات، وتطوير المهارات. تُنتج خطة أسبوعية جاهزة ونصائح عملية.">
+<style>
+:root{
+  --brandA:#7c3aed; --brandB:#22d3ee; --brandC:#38bdf8;
+  --bg:#f6f8fc; --panel:#ffffff; --border:#e5e7eb; --ink:#0f172a; --muted:#475569;
+}
+*{box-sizing:border-box} html,body{margin:0;height:100%}
+body{
+  font-family: system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic","Tajawal","IBM Plex Sans Arabic",Arial,sans-serif;
+  background:
+    radial-gradient(1200px 700px at 10% -10%, #eef2ff 0%, #f6f8fc 50%),
+    radial-gradient(900px 500px at 100% 0%, #ecfeff 0%, rgba(255,255,255,0) 60%);
+  color:var(--ink); display:flex;justify-content:center;align-items:flex-start; padding:16px;
+}
+.wrap{width:min(960px,100%)}
+.card{ background:var(--panel); border:1px solid var(--border); border-radius:22px; padding:18px; box-shadow:0 10px 30px rgba(15,23,42,.05) }
+.brandGrad{background: linear-gradient(90deg, var(--brandA), var(--brandB)); -webkit-background-clip:text; background-clip:text; color:transparent;}
+.badges{display:flex;flex-wrap:wrap;gap:6px}
+.badge{background:#f1f5f9;border:1px solid var(--border);color:#0f172a;padding:6px 10px;border-radius:999px;font-size:.9rem}
+.sep{opacity:.6}
+h1{margin:0;font-size:clamp(1.2rem,2.5vw,2rem);font-weight:900}
+.lead{color:var(--muted);line-height:1.8;margin:6px 0 12px}
+.hr{height:1px;background:var(--border);margin:14px 0}
+.statbar{display:flex; gap:8px; flex-wrap:wrap; margin:8px 0 2px}
+.stat{ display:flex;align-items:center;gap:8px;background:#f8fafc;border:1px solid var(--border); padding:8px 10px;border-radius:14px;min-width:150px }
+.progress{position:relative;flex:1;height:8px;background:#e2e8f0;border-radius:999px;border:1px solid var(--border);overflow:hidden}
+.progress > i{position:absolute;inset:0;transform-origin:right center;transform:scaleX(var(--v,0));background:linear-gradient(90deg,var(--brandA),var(--brandB))}
+.progress.alt1 > i{background:linear-gradient(90deg,var(--brandB),var(--brandA))}
+.progress.alt2 > i{background:linear-gradient(90deg,var(--brandA),var(--brandC))}
+.progress.alt3 > i{background:linear-gradient(90deg,var(--brandC),var(--brandB))}
+.day{margin-top:6px;font-weight:800;color:#0f172a}
+.small{font-size:.92rem;color:var(--muted)}
+.pool{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:720px){.pool{grid-template-columns:1fr 1fr 1fr}}
+.cardAct{
+  background:#ffffff; border:1px solid var(--border);border-radius:16px;padding:12px;cursor:pointer;min-height:118px;
+  transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+  box-shadow:0 6px 16px rgba(2,6,23,.04);
+}
+.cardAct:hover{transform:translateY(-2px); box-shadow:0 10px 22px rgba(2,6,23,.06)}
+.cardAct.sel{border-color:transparent; box-shadow:0 0 0 2px rgba(124,58,237,.2) inset, 0 0 0 2px rgba(34,211,238,.12)}
+.i{font-size:1.4rem}
+.t{font-weight:900;margin-top:4px; color:#312e81}
+.d{color:var(--muted);font-size:.95rem;line-height:1.7;margin-top:4px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+button{ all:unset;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 16px;border-radius:12px;cursor:pointer;
+  background:linear-gradient(90deg,var(--brandA),var(--brandB));
+  color:white;font-weight:900;box-shadow:0 6px 18px rgba(34,211,238,.25) }
+button.secondary{background:linear-gradient(90deg,var(--brandB),var(--brandA));box-shadow:0 6px 18px rgba(124,58,237,.25)}
+button.ghost{background:#ffffff;border:1px solid var(--border);color:#0f172a;box-shadow:none}
+button:disabled{opacity:.55;cursor:not-allowed}
+.res{background:#ffffff;border:1px solid var(--border);border-radius:18px;padding:14px;margin-top:12px;box-shadow:0 6px 16px rgba(2,6,23,.04)}
+.kudos{display:none;color:#059669}
+.story{ background:#ffffff; border:1px solid var(--border);border-radius:18px;padding:14px;margin-bottom:12px; box-shadow:0 8px 18px rgba(2,6,23,.04) }
+.story h3{margin:0 0 6px}
+.story .type{min-height:84px;white-space:pre-wrap;line-height:1.9;color:#0f172a}
+.story .bullets{margin-top:8px;color:#0f172a}
+.story .bullets li{margin:.35rem 0}
+.callout{ margin-top:14px; background:linear-gradient(135deg, rgba(124,58,237,.10), rgba(34,211,238,.10));
+  border:1px solid rgba(124,58,237,.25); padding:12px;border-radius:14px;color:#0f172a}
+footer{margin-top:12px;color:#475569;font-size:.9rem}
+.splash{ position:fixed;inset:0;background:#ffffffdd;backdrop-filter:blur(2px);
+  display:flex;align-items:center;justify-content:center;z-index:50; animation:fadeOut 1.8s ease 1.6s forwards }
+.logo{ text-align:center; padding:18px 22px; border-radius:18px; border:1px solid var(--border); background:#fff; box-shadow:0 10px 30px rgba(15,23,42,.06) }
+.logo h2{margin:0;font-weight:900} .logo p{margin:.5rem 0 0;color:#475569}
+@keyframes fadeOut{to{opacity:0;visibility:hidden}}
+.sig{margin-top:8px;color:#64748b;font-size:.88rem; font-style:italic}
+.sig .dot{opacity:.35;margin:0 .25rem}
+</style>
+</head>
+<body>
+<div class="splash" aria-hidden="true">
+  <div class="logo">
+    <h2 class="brandGrad">Campus Sprint</h2>
+    <p>كلّ ما تزرعه اليوم… تحصده غدًا 💡</p>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="card">
+
+    <div class="story">
+      <h3 class="brandGrad">لماذا هذه اللعبة؟ — حكاية قصيرة</h3>
+      <div id="story" class="type"></div>
+      <div class="actions">
+        <button id="playStory">أعد تشغيل الحكاية</button>
+        <button id="skipStory" class="ghost">الخلاصة سريعًا</button>
+      </div>
+      <ul id="bullets" class="bullets"></ul>
+      <div class="callout"><b>الخلاصة:</b> قرارات صغيرة ثابتة = نتائج كبيرة. هذه اللعبة تعطيك قرارات جاهزة لخمسة أيام، ثم خطة قابلة للتنفيذ فورًا.</div>
+    </div>
+
+    <div class="head" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <h1><span class="brandGrad">Campus Sprint</span> — لعبة أسبوع الطالب</h1>
+      <div class="badges">
+        <span class="badge">بتوقيع <b>مودة الرحبية</b></span>
+        <span class="sep">·</span>
+        <span class="badge">بدون إنترنت</span>
+        <span class="sep">·</span>
+        <span class="badge">لا بيانات شخصية</span>
+      </div>
+    </div>
+    <p class="lead">
+      اختر نشاطًا بسيطًا كل يوم ولمدة <b>خمسة أيام</b> لتوازن بين <b>الدراسة</b> (رفع المعدّل)،
+      <b>الراحة النفسية</b> (إدارة الطاقة والضغط)، <b>العلاقات الاجتماعية</b> (التواصل والدعم)،
+      و<b>تطوير المهارات</b> (التطبيق العملي). في النهاية ستحصل على <b>خطة أسبوع جاهزة</b> ونصائح
+      عملية تناسب أسلوب حياتك الجامعي — هذه <b>محاكاة ممتعة</b> تصنع قرارك للأسبوع.
+    </p>
+
+    <div class="hr"></div>
+
+    <div class="statbar">
+      <div class="stat"><span>🎓 المعدل</span><div class="progress"><i style="--v:.5"></i></div></div>
+      <div class="stat"><span>⚖️ الراحة النفسية</span><div class="progress alt1"><i style="--v:.5"></i></div></div>
+      <div class="stat"><span>🤝 العلاقات</span><div class="progress alt2"><i style="--v:.5"></i></div></div>
+      <div class="stat"><span>🛠️ المهارات</span><div class="progress alt3"><i style="--v:.5"></i></div></div>
+    </div>
+    <div class="day" id="day">اليوم 1 من 5</div>
+    <div class="small">اضغط على بطاقة واحدة فقط لكل يوم.</div>
+    <div class="pool" id="pool"></div>
+
+    <div class="hr"></div>
+    <div class="actions">
+      <button id="next" disabled>تثبيت الاختيار لليوم التالي</button>
+      <button id="restart" class="ghost">إعادة اللعب</button>
+      <button id="how" class="secondary">كيف تفيدك هذه اللعبة؟</button>
+    </div>
+
+    <div class="res" id="res" style="display:none">
+      <h2 style="margin:0 0 6px">نتيجتك — أسلوبك هذا الأسبوع</h2>
+      <div id="title" class="small"></div>
+      <div class="hr"></div>
+      <h3 style="margin:0 0 6px">خطة أسبوع جاهزة لك</h3>
+      <ol id="plan" style="margin:0;padding-inline-start:22px"></ol>
+      <div class="actions">
+        <button id="copy">نسخ خطتي</button>
+        <span id="kudos" class="kudos">تم النسخ — بالتوفيق! ✨</span>
+      </div>
+      <div class="hr"></div>
+      <h3 style="margin:0 0 6px">نصائح عملية سريعة</h3>
+      <ul id="tips" style="margin:0;padding-inline-start:22px"></ul>
+      <div class="sig">
+        ملاحظة لطيفة<span class="dot">•</span> إن رأيتم أن هذه الروح تمثّلكم في المجلس الاستشاري، يسعدني دعمكم — <b>مودة الرحبية</b>.
+      </div>
+      <footer>صُمّمت لتعزيز قرارات الطلاب في <b>UTAS – بالمصنعة</b>. <span class="brandGrad">الصوت الذي يبني الواقع.</span></footer>
+    </div>
+
+    <div id="modal" class="res" style="display:none">
+      <h3 style="margin:0 0 6px">كيف تفيدك اللعبة؟</h3>
+      <p class="small">هذه <b>محاكاة أسبوع</b>: تختار فعلًا واحدًا يوميًا، واللعبة تريك أثره على أربعة محاور. في النهاية تتحول اختياراتك إلى <b>خطة أسبوعية</b> واقعية + نصائح مختصرة. جرّبها الآن لمدة دقيقة.</p>
+      <div class="actions"><button id="close" class="ghost">فهمت</button></div>
+    </div>
+
+    <div class="res" id="about" style="margin-top:12px">
+      <h3 class="brandGrad" style="margin:0 0 6px">رسالة مودة</h3>
+      <p class="small">
+        أنا <b>مودة الرحبيّة</b>، أحب أن أحوّل العلم إلى أفكار ملموسة تخدم الفرد والمجتمع. لذلك رشّحت نفسي للمجلس الاستشاري الطلابي —
+        لأبني معكم حلولًا عملية، سريعة، وقابلة للتنفيذ. هذه الأداة أقدّمها لكم أولًا كقيمة، وإن رأيتم أن هذه الروح تمثّلكم فسعادتي بثقتكم لا توصف.
+      </p>
+    </div>
+
+  </div>
+</div>
+
+<script>
+let audioCtx;
+function ting(){
+  try{
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.type='sine'; o.frequency.value=880;
+    g.gain.value=.08;
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(); setTimeout(()=>{o.stop();}, 90);
+  }catch(e){}
+}
+
+const storyLines = [
+  "في بداية كل فصل، نفتح دفترًا جديدًا ونقول: سأُنظّم كل شيء.",
+  "ثم يمرّ أسبوع… فتتراكم المهام وتتداخل الأولويات، ونعود لنقطة الصفر.",
+  "الحل ليس في قوائم طويلة، بل في قرارات صغيرة ثابتة تُبنى فوق بعضها.",
+  "لهذا صُنعت \"Campus Sprint\": لعبة قصيرة تُحوّل أسبوعك إلى قرارات دقيقة قابلة للتنفيذ."
+];
+const bullets = [
+  "تختار بطاقة واحدة كل يوم لمدة 5 أيام.",
+  "كل بطاقة تؤثر على: المعدل، الراحة النفسية، العلاقات، المهارات.",
+  "في النهاية تحصل على خطة أسبوع مختصرة + نصائح عملية تناسب أسلوبك.",
+];
+const storyEl = document.getElementById('story');
+const bulletEl = document.getElementById('bullets');
+const playBtn = document.getElementById('playStory');
+const skipBtn = document.getElementById('skipStory');
+
+function typeLine(text, cb){
+  let i = 0; storyEl.textContent = "";
+  const iv = setInterval(()=>{
+    storyEl.textContent = text.slice(0, ++i);
+    if(i>=text.length){ clearInterval(iv); cb && setTimeout(cb, 400); }
+  }, 55);
+}
+function playStorySeq(idx=0){
+  if(idx >= storyLines.length){
+    bulletEl.innerHTML = bullets.map(b=> `<li>${b}</li>`).join("");
+    return;
+  }
+  typeLine(storyLines[idx], ()=> playStorySeq(idx+1));
+}
+setTimeout(()=> playStorySeq(0), 1700);
+playBtn.addEventListener('click', ()=> playStorySeq(0));
+skipBtn.addEventListener('click', ()=>{
+  storyEl.textContent = storyLines[storyLines.length-1];
+  bulletEl.innerHTML = bullets.map(b=> `<li>${b}</li>`).join("");
+});
+
+const CATALOG = [
+  {k:"review",  t:"جلسة مراجعة سريعة", i:"📝", d:"ملاحظات محاضرة في 25 دقيقة.", eff:{g:2, w:1, n:0, s:1}, plan:"مراجعة 25د"},
+  {k:"office",  t:"لقاء أكاديمي (Office Hours)", i:"🧑‍🏫", d:"سؤال دكتور/ة أو توضيح مفهوم.", eff:{g:2, w:0, n:1, s:0}, plan:"زيارة ساعات مكتبية 20د"},
+  {k:"group",   t:"نقاش جماعي مع زملاء", i:"👥", d:"تبادل أسئلة وأفكار مع مجموعة صغيرة.", eff:{g:2, w:0, n:2, s:0}, plan:"نقاش جماعي 60د"},
+  {k:"organize",t:"تنظيم الجدول/الملفات", i:"🗂️", d:"15 دقيقة لترتيب المهام الدراسية.", eff:{g:1, w:1, n:0, s:0}, plan:"تنظيم مهام 15د"},
+  {k:"rest",    t:"راحة ومشي خفيف", i:"🧘", d:"20–30 دقيقة لإعادة الشحن الذهني.", eff:{g:0, w:3, n:0, s:0}, plan:"راحة/مشي 30د"},
+  {k:"club",    t:"فعالية طلابية أو تطوع", i:"🎯", d:"مشاركة في حدث جامعي أو مبادرة.", eff:{g:0, w:1, n:3, s:1}, plan:"نشاط طلابي 60د"},
+  {k:"exercise",t:"تمارين خفيفة", i:"🏃", d:"20–30 دقيقة حركة ترفع الطاقة.", eff:{g:0, w:2, n:0, s:0}, plan:"رياضة خفيفة 30د"},
+  {k:"apply",   t:"تطبيق عملي صغير", i:"💡", d:"حل تمرين/مسألة أو تنفيذ فكرة.", eff:{g:1, w:0, n:0, s:3}, plan:"تطبيق عملي 45د"}
+];
+let day = 1; const maxDay = 5;
+let chosen = []; let stats = {g:50, w:50, n:50, s:50};
+const poolEl = document.getElementById('pool');
+const dayEl = document.getElementById('day');
+const nextBtn = document.getElementById('next');
+const res = document.getElementById('res');
+const title = document.getElementById('title');
+const plan = document.getElementById('plan');
+const tips = document.getElementById('tips');
+const copyBtn = document.getElementById('copy');
+const kudos = document.getElementById('kudos');
+const restartBtn = document.getElementById('restart');
+const howBtn = document.getElementById('how');
+const modal = document.getElementById('modal');
+const closeBtn = document.getElementById('close');
+const bars = [...document.querySelectorAll('.progress')];
+
+function setBars(){
+  const vals = [stats.g, stats.w, stats.n, stats.s].map(v=> Math.max(0, Math.min(100, v))/100);
+  bars[0].firstElementChild.style.setProperty('--v', vals[0]);
+  bars[1].firstElementChild.style.setProperty('--v', vals[1]);
+  bars[2].firstElementChild.style.setProperty('--v', vals[2]);
+  bars[3].firstElementChild.style.setProperty('--v', vals[3]);
+}
+setBars();
+
+function sample(arr, k){
+  const cp = arr.slice(); const out = [];
+  for(let i=0;i<k && cp.length;i++){ const idx = Math.floor(Math.random()*cp.length); out.push(cp.splice(idx,1)[0]); }
+  return out;
+}
+function renderDay(){
+  dayEl.textContent = `اليوم ${day} من ${maxDay}`;
+  poolEl.innerHTML = ''; nextBtn.disabled = true;
+  const options = sample(CATALOG, 3);
+  options.forEach(opt=>{
+    const el = document.createElement('div');
+    el.className = 'cardAct';
+    el.innerHTML = `<div class="i">${opt.i}</div><div class="t">${opt.t}</div><div class="d">${opt.d}</div>`;
+    el.addEventListener('click', ()=>{
+      [...poolEl.children].forEach(c=>c.classList.remove('sel'));
+      el.classList.add('sel'); el.dataset.key = opt.k; nextBtn.disabled = false; ting();
+    });
+    poolEl.appendChild(el);
+  });
+}
+function applyEffect(k){
+  const act = CATALOG.find(a=>a.k===k); const e = act.eff;
+  stats.g = Math.max(0, Math.min(100, stats.g + e.g*4));
+  stats.w = Math.max(0, Math.min(100, stats.w + e.w*4));
+  stats.n = Math.max(0, Math.min(100, stats.n + e.n*4));
+  stats.s = Math.max(0, Math.min(100, stats.s + e.s*4));
+  chosen.push(act);
+}
+nextBtn.addEventListener('click', ()=>{
+  const sel = poolEl.querySelector('.sel'); if(!sel) return;
+  applyEffect(sel.dataset.key); setBars();
+  if(day<maxDay){ day++; renderDay(); } else { endGame(); }
+});
+function endGame(){
+  poolEl.innerHTML = ''; nextBtn.disabled = true;
+  const pairs = [
+    {k:'g', name:'استراتيجي/ـة أكاديميًا', cond:stats.g>=stats.w && stats.g>=stats.n && stats.g>=stats.s},
+    {k:'w', name:'حافظ/ـة للراحة والتوازن', cond:stats.w>=stats.g && stats.w>=stats.n && stats.w>=stats.s},
+    {k:'n', name:'شبكي/ـة ومؤثر/ـة', cond:stats.n>=stats.g && stats.n>=stats.w && stats.n>=stats.s},
+    {k:'s', name:'بنّاء/ـة مهارات', cond:stats.s>=stats.g && stats.s>=stats.w && stats.s>=stats.n},
+  ];
+  const top = pairs.find(p=>p.cond) || pairs[0];
+  title.textContent = `أسلوبك هذا الأسبوع: ${top.name}`;
+  plan.innerHTML = '';
+  chosen.map((c,idx)=> `<b>اليوم ${idx+1}:</b> ${c.plan}`)
+        .forEach(l=>{ const li = document.createElement('li'); li.innerHTML = l; plan.appendChild(li); });
+  tips.innerHTML = '';
+  const bank = {
+    g:[ "ميّز بين المذاكرة العميقة (90د) والمراجعة الخفيفة (20د). اجعل الأولى 2–3 مرات/أسبوع.",
+        "قفلة اليوم: 5 أسئلة ذاتية من درس اليوم (Active Recall)." ],
+    w:[ "نوم 7–8 ساعات يحسّن الذاكرة العاملة — اعتبره مهمة أكاديمية.",
+        "ضع/ي راحة قصيرة بعد كل 50–60 دقيقة دراسة (وقوف/مشي/ماء)." ],
+    n:[ "ابنِ «حلقة دراسة مصغّرة»: 3 زملاء ثابتين، تبادل أسئلة ومراجعات كل أسبوع.",
+        "قاعدة Give-First: ساعد قبل أن تطلب — يعود الدعم مضاعفًا وقت الحاجة." ],
+    s:[ "حوّل كل مادة إلى «تطبيق عملي مصغّر» (ملف/سكربت/مخطط) لتثبيت التعلم.",
+        "وثّق ما تتعلمه بـ 100 كلمة وصورة — التوثيق يضاعف فرصتك لاحقًا." ]
+  };
+  const pool = [].concat(bank[top.k]); pool.push("قاعدة 1% يوميًا: تحسّن صغير ثابت كل يوم أقوى من انطلاقة عشوائية.");
+  pool.forEach(t=>{ const li=document.createElement('li'); li.textContent=t; tips.appendChild(li); });
+  res.style.display='block'; window.scrollTo({top: document.body.scrollHeight, behavior:'smooth'});
+}
+copyBtn.addEventListener('click', ()=>{
+  const txt = Array.from(plan.querySelectorAll('li')).map(li=>li.textContent).join("\n");
+  const titleTxt = title.textContent;
+  const tipsTxt = Array.from(tips.querySelectorAll('li')).map(li=>"- "+li.textContent).join("\n");
+  const all = `${titleTxt}\n\nخطة أسبوعي:\n${txt}\n\nنصائحي:\n${tipsTxt}\n— صُنعت عبر لعبة Campus Sprint (بتوقيع مودة الرحبية).`;
+  navigator.clipboard.writeText(all).then(()=>{
+    kudos.style.display='inline-block'; setTimeout(()=> kudos.style.display='none', 2200);
+  });
+});
+restartBtn.addEventListener('click', ()=>{ day=1; chosen=[]; stats={g:50,w:50,n:50,s:50}; setBars(); res.style.display='none'; renderDay(); });
+howBtn.addEventListener('click', ()=> modal.style.display='block');
+closeBtn.addEventListener('click', ()=> modal.style.display='none');
+renderDay();
+</script>
+</body>
+</html>
